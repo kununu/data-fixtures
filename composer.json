@@ -31,7 +31,7 @@
     "aws/aws-sdk-php": "^3.173",
     "doctrine/dbal": "^3.10 || ^4.4",
     "elasticsearch/elasticsearch": "^7.1",
-    "kununu/code-tools": "^5.2",
+    "kununu/code-tools": "^5.2 || ^6.0",
     "nyholm/psr7": "^1.8",
     "opensearch-project/opensearch-php": "^2.0",
     "phpunit/phpunit": "^13.3",
