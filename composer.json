@@ -34,7 +34,7 @@
     "kununu/code-tools": "^6.0",
     "nyholm/psr7": "^1.8",
     "opensearch-project/opensearch-php": "^2.0",
-    "phpunit/phpunit": "^13.3",
+    "phpunit/phpunit": "^13.4",
     "psr/cache": "^2.0",
     "shipmonk/composer-dependency-analyser": "^1.8",
     "symfony/http-client": "^6.4 || ^7.4",
