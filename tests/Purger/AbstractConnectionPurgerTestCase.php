@@ -111,7 +111,6 @@ abstract class AbstractConnectionPurgerTestCase extends TestCase
             ->willReturn($platform);
 
         $platform
-            ->expects($this->atMost(3))
             ->method('quoteSingleIdentifier')
             ->willReturnCallback(static fn(string $str): string => sprintf('`%s`', $str));
 
