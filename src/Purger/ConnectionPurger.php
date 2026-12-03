@@ -60,7 +60,7 @@ final readonly class ConnectionPurger implements PurgerInterface
     private function purgeTable(AbstractPlatform $platform, string $tableName): void
     {
         $query = PurgeMode::Delete->equals($this->purgeMode)
-            ? sprintf('DELETE FROM %s', $this->connection->quoteIdentifier($tableName))
+            ? sprintf('DELETE FROM %s', $platform->quoteSingleIdentifier($tableName))
             : $platform->getTruncateTableSQL($tableName, true);
 
         $this->connection->executeStatement($query);
