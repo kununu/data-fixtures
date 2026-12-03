@@ -96,7 +96,7 @@ abstract class AbstractConnectionPurgerTestCase extends TestCase
 
     private function createConnection(
         AbstractSchemaManager $schemaManager,
-        MySQLPlatform $platform,
+        MockObject&MySQLPlatform $platform,
     ): MockObject&Connection {
         $connection = $this->createMock(Connection::class);
 
@@ -107,13 +107,12 @@ abstract class AbstractConnectionPurgerTestCase extends TestCase
 
         $connection
             ->expects($this->atMost(3))
-            ->method('quoteIdentifier')
-            ->willReturnCallback(static fn(string $str): string => sprintf('`%s`', $str));
-
-        $connection
-            ->expects($this->atMost(3))
             ->method('getDatabasePlatform')
             ->willReturn($platform);
+
+        $platform
+            ->method('quoteSingleIdentifier')
+            ->willReturnCallback(static fn(string $str): string => sprintf('`%s`', $str));
 
         return $connection;
     }

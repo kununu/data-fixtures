@@ -11,6 +11,8 @@ use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 #[AllowMockObjectsWithoutExpectations]
 final class ConnectionPurgerTest extends AbstractConnectionPurgerTestCase
 {
+    private const string SCHEMA_QUALIFIED_TABLE = 'schema_a.table_6';
+
     public function testPurgerIsTransactionalAndCommits(): void
     {
         $this->configureTables();
@@ -142,6 +144,34 @@ final class ConnectionPurgerTest extends AbstractConnectionPurgerTestCase
             ->willReturn(1);
 
         $this->purge();
+    }
+
+    public function testPurgesSchemaQualifiedTablesWithDeleteMode(): void
+    {
+        $this->configureTables([self::TABLE_1, self::SCHEMA_QUALIFIED_TABLE]);
+
+        $statements = [];
+
+        $this->connection
+            ->expects($this->exactly(4))
+            ->method('executeStatement')
+            ->willReturnCallback(static function(string $statement) use (&$statements): int {
+                $statements[] = $statement;
+
+                return 1;
+            });
+
+        $this->purge();
+
+        self::assertEquals(
+            [
+                'SET FOREIGN_KEY_CHECKS = 0',
+                'DELETE FROM `table_1`',
+                'DELETE FROM `schema_a`.`table_6`',
+                'SET FOREIGN_KEY_CHECKS = 1',
+            ],
+            $statements
+        );
     }
 
     public function testPurgesWithTruncateMode(): void
